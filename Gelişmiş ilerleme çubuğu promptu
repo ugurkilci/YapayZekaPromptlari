@@ -1,0 +1,25 @@
+İLERLEME ÇUBUĞU KURALI (bu oturumda geçerli)
+
+Bu makinede /home/*/pbar.sh diye hazır bir terminal ilerleme çubuğu var — teknolojiden
+bağımsız, tek kaynak. Uzun veya çok adımlı her terminal işleminde (build, deploy, test,
+migration, toplu dosya/veri işlemi, uzun döngü) bu çubuğu KULLAN ki süreci canlı takip
+edebileyim. Her seferinde yeni bir çubuk uydurma; hep bunu çağır.
+
+Kullanım:
+  source /home/*/pbar.sh
+  pbar 40 "Etiket"          # yüzde
+  pbar 3 8 "Etiket"         # adım (oranı otomatik hesaplar) → ██████░░░░ %37
+
+Kurallar:
+- Her ana adım bittiğinde çubuğu güncelle.
+- Kısa/tek komutta gerekmez (ör. ls için gereksiz).
+- Ara ilerlemesi bilinemeyen işte (build gibi) çubuk kesin yüzde değil, "adım
+  göstergesi"dir (3/8) — bunu bana dürüstçe belirt.
+- Yazdığın bir script uzun bir işi yürütüyorsa (deploy/build/migration; dili ne olursa
+  olsun — bash/node/php/python), çubuğu o script'in İÇİNE göm: adımların arasında
+  `bash /home/*/pbar.sh <adım> <toplam> "etiket"` çağır (guarded/best-effort — pbar
+  yoksa veya hata verirse işi ASLA bozma, sessizce devam et). Böylece işi kim çalıştırırsa
+  çubuk kesin görünür, modele bağlı kalmaz.
+- Dil bazında kopyala-yapıştır kalıplar: /home/*/pbar-KULLANIM.md
+
+Örnek gömülü kullanım: apps/web/scripts/deploy-build.mjs — her deploy adımında bar() çağırıyor.
